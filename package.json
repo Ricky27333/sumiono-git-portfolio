@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "node --watch server/index.js",
     "start": "node server/index.js",
-    "build": "npm --prefix client install --include=dev --no-audit && npm --prefix client run build",
+    "build": "npm --prefix client install --no-audit && npm --prefix client run build",
     "test": "node --test tests/*.test.js"
   },
   "dependencies": {
