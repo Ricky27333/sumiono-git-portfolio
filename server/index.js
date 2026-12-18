@@ -6,11 +6,19 @@ const PORT = Number(process.env.PORT || 5000);
 const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/github_dev_portfolio";
 
 async function start() {
-  await mongoose.connect(MONGO_URI);
-  await seedDatabase();
+  try {
+    await mongoose.connect(MONGO_URI, { serverSelectionTimeoutMS: 3000 });
+    await seedDatabase();
+    console.log("Connected to MongoDB and seeded portfolio catalog.");
+  } catch (err) {
+    console.warn(
+      `MongoDB unavailable (${err.message}). Starting with in-memory catalog fallback.`
+    );
+  }
+
   const app = createApp();
-  app.listen(PORT, "127.0.0.1", () => {
-    console.log(`GitHub Dev Profile MERN server listening on http://127.0.0.1:${PORT}`);
+  app.listen(PORT, "0.0.0.0", () => {
+    console.log(`GitHub Dev Profile MERN server listening on http://0.0.0.0:${PORT}`);
   });
 }
 

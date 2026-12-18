@@ -302,7 +302,7 @@ export async function seedDatabase() {
   await Profile.findOneAndUpdate(
     { key: "primary" },
     { $set: PROFILE_SEED },
-    { upsert: true, new: true }
+    { upsert: true, returnDocument: "after" }
   );
 
   const activeProjectSlugs = PROJECTS_SEED.map((p) => p.slug);
